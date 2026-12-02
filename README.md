@@ -8,6 +8,7 @@ Projeto da disciplina de Banco de Dados (Instituto Federal do Triângulo Mineiro
 - Luanna Naves de Oliveira
 - Marcelo Cabral Rodrigues
 - Marianna Peres Castro
+- Layse Teixeira
 
 ## O problema
 

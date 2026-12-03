@@ -14,7 +14,7 @@ A quarta e última etapa do Projeto Integrador consolida a implementação prát
 
 ---
 
-## 2. Parte A — População do Banco de Dados (`02_populacao.sql`)
+## 2. População do Banco de Dados (`02_populacao.sql`)
 
 Para garantir que o banco de dados suporte análises gerenciais realistas, a base foi populada com **86 registros** distribuídos harmonicamente entre as 7 tabelas do sistema. O volume de dados atende com folga ao requisito mínimo de 60 registros, cobrindo cenários de eventos concluídos e em andamento, inscrições confirmadas e canceladas, presenças validadas e atividades com diferentes taxas de ocupação.
 
@@ -158,7 +158,7 @@ COMMIT;
 
 ---
 
-## 3. Parte B — Consultas SQL Gerenciais (`03_consultas.sql`)
+## 3. Consultas SQL Gerenciais (`03_consultas.sql`)
 
 A elaboração das consultas SQL tem como propósito responder às perguntas estratégicas da Coordenação de Eventos do IATM/IFTM, além de demonstrar o domínio sobre os construtos da linguagem SQL. As 12 consultas a seguir estão organizadas rigorosamente de acordo com os 5 grupos de requisitos definidos na especificação da Semana 4.
 
@@ -374,7 +374,7 @@ ORDER BY taxa_ocupacao_pct DESC;
 
 ---
 
-## 4. Parte C — Manipulação de Dados e Testes de Integridade (`04_testes.sql`)
+## 4. Manipulação de Dados e Testes de Integridade (`04_testes.sql`)
 
 A validação da robustez do banco de dados abrange duas vertentes: a execução e verificação de operações DML básicas (`INSERT`, `UPDATE`, `DELETE`) e a realização de testes de integridade referencial para demonstrar que as restrições (`CHECK`, `UNIQUE`, `FOREIGN KEY` e Triggers) impedem a inserção de dados inconsistentes.
 
@@ -466,48 +466,7 @@ ROLLBACK;
 
 ---
 
-## 5. Parte D — Roteiro de Apresentação Final (10 Minutos)
-
-Para a defesa do projeto integrador perante a banca examinadora e a turma, o grupo elaborou um roteiro cronometrado detalhando a dinâmica da apresentação de 10 minutos.
-
-```
-+-----------------------------------------------------------------------------------+
-|                        ROTEIRO DA APRESENTAÇÃO FINAL (10 MIN)                     |
-+-------------------+---------------------------------------------------------------+
-| Tempo             | Tópico / Conteúdo Abordado                                    |
-+-------------------+---------------------------------------------------------------+
-| 00:00 - 02:00 min | 1. Problema e Requisitos Principais                           |
-|                   |    - Apresentação da equipe e do cenário (SGEA - Cenário 4).  |
-|                   |    - Contextualização das dificuldades do IATM com planilhas. |
-|                   |    - Principais Requisitos Funcionais e Regras de Negócio.    |
-+-------------------+---------------------------------------------------------------+
-| 02:00 - 04:00 min | 2. Modelagem Lógica e DER Atualizado                          |
-|                   |    - Exibição do Diagrama Entidade-Relacionamento no DrawDB.   |
-|                   |    - Resolução da relação N:N (atividade_palestrante).        |
-|                   |    - Justificativa das chaves compostas para garantia da      |
-|                   |      presença no mesmo evento (RN08).                         |
-+-------------------+---------------------------------------------------------------+
-| 04:00 - 06:00 min | 3. Estrutura Implementada no Supabase                         |
-|                   |    - Demonstração do ambiente PostgreSQL no Supabase.         |
-|                   |    - Exibição do schema das tabelas, PKs, FKs e restrições.   |
-|                   |    - Destaque para a carga inicial com 86 registros.          |
-+-------------------+---------------------------------------------------------------+
-| 06:00 - 08:00 min | 4. Execução Prática de Consultas SQL                          |
-|                   |    - Execução ao vivo no SQL Editor de 3 consultas chaves:    |
-|                   |      a) Consulta 5 (JOIN de 5 tabelas para relatório de presenças)|
-|                   |      b) Consulta 8 (GROUP BY + HAVING para atividades populares)  |
-|                   |      c) Consulta 11 (Frequência percentual dos alunos).       |
-+-------------------+---------------------------------------------------------------+
-| 08:00 - 10:00 min | 5. Dificuldades Encontradas, Soluções e Conclusão             |
-|                   |    - Desafio da integridade de presença em sub-eventos.       |
-|                   |    - Solução adotada (FK composta com evento_id).             |
-|                   |    - Considerações finais e encerramento.                     |
-+-------------------+---------------------------------------------------------------+
-```
-
----
-
-## 6. Desafio Complementar (Recursos Avançados em SQL)
+## 5. Desafio Complementar (Recursos Avançados em SQL)
 
 Em caráter facultativo, o grupo desenvolveu quatro funcionalidades avançadas em SQL para demonstrar o potencial analítico da base de dados e apoiar tomadas de decisão pela gestão acadêmica.
 

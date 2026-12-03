@@ -5,11 +5,11 @@ Projeto Integrador da disciplina de **Banco de Dados** desenvolvido pelo grupo d
 ## Integrantes do Grupo
 - Layse Teixeira
 - Luanna Naves de Oliveira
-- Marcelo Cabral Rodrigues[cite: 1, 2, 3]
-- Marianna Peres Castro[cite: 1, 2, 3]
+- Marcelo Cabral Rodrigues
+- Marianna Peres Castro
 
 ## Finalidade do Projeto
-O SGEA centraliza o gerenciamento de eventos acadêmicos (congressos, seminários, workshops e semanas acadêmicas) promovidos pelo Instituto Acadêmico Triângulo Mineiro (IATM), eliminando controles manuais em planilhas dispersas[cite: 1, 3]. O banco de dados relacional implementado no **PostgreSQL (Supabase)** controla eventos, atividades, palestrantes, participantes, inscrições e registros de presença, assegurando integridade referencial rigorosa por meio de chaves estrangeiras compostas e restrições de domínio[cite: 1, 2, 3].
+O SGEA centraliza o gerenciamento de eventos acadêmicos (congressos, seminários, workshops e semanas acadêmicas) promovidos pelo Instituto Acadêmico Triângulo Mineiro (IATM), eliminando controles manuais em planilhas dispersas. O banco de dados relacional implementado no **PostgreSQL (Supabase)** controla eventos, atividades, palestrantes, participantes, inscrições e registros de presença, assegurando integridade referencial rigorosa por meio de chaves estrangeiras compostas e restrições de domínio.
 
 ## Estrutura do Repositório
 

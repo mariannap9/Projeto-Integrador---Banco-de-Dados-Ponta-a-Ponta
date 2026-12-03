@@ -1,31 +1,29 @@
-# Semana 2: Diagrama Entidade-Relacionamento (DER) e Modelo Lógico Relacional
 
-## 1. Identificação do grupo e cenário escolhido
+## 1. Identificação do Grupo e Cenário
 
 | Campo | Informação |
 | :--- | :--- |
-| **Projeto** | SGEA — Banco de Dados de Eventos Acadêmicos |
-| **Cenário escolhido** | Cenário 4: Sistema de eventos acadêmicos |
-| **Integrantes** | Luanna Naves de Oliveira, Marcelo Cabral Rodrigues, Marianna Peres Castro |
-| **Instituição / Disciplina** | IFTM (Campus Uberlândia Centro) Banco de Dados |
-| **Etapa** | Semana 2: DER, Modelo Lógico Relacional e Normalização |
+| **Projeto** | SGEA — Sistema de Gerenciamento de Eventos Acadêmicos |
+| **Cenário Escolhido** | Cenário 4: Sistema de eventos acadêmicos |
+| **Integrantes** | Layse Teixeira, Luanna Naves de Oliveira, Marcelo Cabral Rodrigues, Marianna Peres Castro |
+| **Instituição / Disciplina** | IFTM (Campus Uberlândia Centro) — Banco de Dados |
 
 ---
 
-## 2. Revisão das entidades e evolução em relação à Semana 1
 
-Na Semana 1, foram levantadas sete entidades preliminares (`Evento`, `Atividade`, `Palestrante`, `Atividade_Palestrante`, `Participante`, `Inscricao` e `Presenca`). Durante a transição para a modelagem conceitual e lógica, foram realizados os seguintes refinamentos técnicos para garantir total aderência às regras de negócio (RN01 a RN10):
-
-1. **Padronização de nomenclatura:** Todas as entidades e atributos foram padronizados em `snake_case`, no singular e sem acentuação (`evento`, `atividade`, `palestrante`, `atividade_palestrante`, `participante`, `inscricao`, `presenca`), mantendo consistência com o esquema físico em PostgreSQL.
-2. **Chaves primárias substitutas (`id`) vs. naturais:** Adotou-se chave primária substituta (`id`) nas entidades principais (`evento`, `atividade`, `palestrante`, `participante`, `inscricao`, `presenca`) para simplificar referências entre tabelas, preservando as chaves naturais (`cpf` e `email` em `participante`; `email` em `palestrante`) com restrições `UNIQUE`.
-3. **Propagação de `evento_id` para integridade composta em `presenca` (RN08):** Para impedir estruturalmente que uma presença associe uma inscrição de um evento A a uma atividade de um evento B, o atributo `evento_id` foi incluído em `presenca` formando duas chaves estrangeiras compostas: `(atividade_id, evento_id)` referenciando `atividade(id, evento_id)` e `(inscricao_id, evento_id)` referenciando `inscricao(id, evento_id)`.
-4. **Detalhamento de tipos e domínios:** Os horários de início e fim das atividades (`data_hora_inicio` e `data_hora_fim`) foram definidos com data e hora completas (`TIMESTAMP`) para permitir validar se a atividade ocorre dentro do período do evento (`data_inicio` a `data_fim`) e evitar intervalos invertidos.
+1. **Unificação de Nomenclatura e Tipos de Dados:** Todos os atributos, tipos e tamanhos entre o DER, o Modelo Lógico, o Dicionário de Dados e os scripts SQL foram padronizados:
+   - Todas as chaves primárias substitutas (`id`) e chaves estrangeiras (`*_id`) foram definidas como `INT` (`INTEGER`).
+   - Em `atividade`, `carga_horaria` foi padronizada como `NUMERIC(4,1)` (suportando cargas horárias inteiras e fracionadas).
+   - Em `inscricao`, `data_inscricao` foi padronizada como `TIMESTAMP` com `DEFAULT CURRENT_TIMESTAMP`.
+   - Em `presenca`, o atributo de registro temporal foi padronizado como `data_hora` (`TIMESTAMP` com `DEFAULT CURRENT_TIMESTAMP`), eliminando a divergência anterior com `data_hora_registro`.
+2. **Especificação Formal de Unicidade para Chaves Estrangeiras Compostas:** No PostgreSQL, uma chave estrangeira composta exige que as colunas referenciadas possuam restrição `PRIMARY KEY` ou `UNIQUE`. Foram formalizadas as restrições `UNIQUE (id, evento_id)` em `atividade` e `UNIQUE (id, evento_id)` em `inscricao`, viabilizando as chaves estrangeiras compostas em `presenca` e garantindo estruturalmente a **RN08**.
+3. **Complementação das Participações Mínimas e Máximas:** Todas as cardinalidades foram explicitadas com notação `(mínima, máxima)`, esclarecendo a obrigatoriedade de associação entre atividades e palestrantes (**RN04**).
+4. **Justificativa Formal da Normalização (1FN, 2FN e 3FN):** Documentação detalhada das dependências funcionais e das decisões de normalização.
+5. **Revisão da Numeração das Regras de Negócio:** Mapeamento direto e consistente das regras `RN01` a `RN10` definidas na Semana 1 em todas as restrições do dicionário de dados.
 
 ---
 
 ## 3. Diagrama Entidade-Relacionamento (DER)
-
-### 3.1. Diagrama visual
 
 ```mermaid
 erDiagram
@@ -42,9 +40,9 @@ erDiagram
         int id PK "Identificador único da atividade"
         int evento_id FK "Evento ao qual pertence (UK composta com id)"
         varchar titulo "Título da atividade"
-        varchar tipo "Palestra, Minicurso, Mesa-redonda, etc."
+        varchar tipo "Palestra, Minicurso, Mesa-redonda, Seminário, Workshop"
         timestamp data_hora_inicio "Início da atividade"
-        timestamp data_hora_fim "Término da atividade"
+        timestamp data_hora_fim "Término da atividade (> data_hora_inicio)"
         varchar sala "Sala ou auditório"
         int vagas_totais "Capacidade máxima (> 0)"
         numeric carga_horaria "Duração em horas (> 0)"
@@ -66,13 +64,13 @@ erDiagram
         int id PK "Identificador único do participante"
         varchar nome "Nome completo"
         varchar email UK "E-mail único"
-        char cpf UK "CPF único (11 dígitos)"
+        char cpf UK "CPF único (11 dígitos numéricos)"
         varchar instituicao "Instituição de origem"
     }
 
     INSCRICAO {
         int id PK "Identificador único da inscrição"
-        int participante_id FK "FK -> participante(id)"
+        int participante_id FK "FK -> participante(id) (UK com evento_id)"
         int evento_id FK "FK -> evento(id) (UK composta com id)"
         timestamp data_inscricao "Data/hora do registro"
         varchar situacao "Confirmada ou Cancelada"
@@ -83,13 +81,13 @@ erDiagram
         int atividade_id FK "FK composta -> atividade(id, evento_id)"
         int inscricao_id FK "FK composta -> inscricao(id, evento_id)"
         int evento_id FK "Garante mesmo evento entre atividade e inscrição"
-        timestamp data_hora_registro "Momento da validação de presença"
+        timestamp data_hora "Momento do registro de presença"
     }
 
-    EVENTO ||--o{ ATIVIDADE : "possui"
-    EVENTO ||--o{ INSCRICAO : "recebe"
-    PARTICIPANTE ||--o{ INSCRICAO : "efetua"
-    ATIVIDADE ||--o{ ATIVIDADE_PALESTRANTE : "tem"
-    PALESTRANTE ||--o{ ATIVIDADE_PALESTRANTE : "conduz"
-    ATIVIDADE ||--o{ PRESENCA : "registra"
-    INSCRICAO ||--o{ PRESENCA : "comprova"
+    EVENTO ||--|{ ATIVIDADE : "possui (1,1 : 1,N)"
+    EVENTO ||--o{ INSCRICAO : "recebe (1,1 : 0,N)"
+    PARTICIPANTE ||--o{ INSCRICAO : "efetua (1,1 : 0,N)"
+    ATIVIDADE ||--|{ ATIVIDADE_PALESTRANTE : "tem (1,1 : 1,N)"
+    PALESTRANTE ||--o{ ATIVIDADE_PALESTRANTE : "conduz (1,1 : 0,N)"
+    ATIVIDADE ||--o{ PRESENCA : "registra (1,1 : 0,N)"
+    INSCRICAO ||--o{ PRESENCA : "comprova (1,1 : 0,N)"

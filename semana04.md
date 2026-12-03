@@ -35,7 +35,6 @@ A tabela a seguir apresenta a síntese da população efetuada por entidade do m
 
 ### Script SQL de Carga Inicial (`02_populacao.sql`)
 
-O script SQL a seguir deve ser executado no editor SQL do Supabase/PostgreSQL após a criação das tabelas efetuada na Semana 3 (`01_criacao.sql`).
 
 ```sql
 -- ============================================================================
@@ -160,7 +159,7 @@ COMMIT;
 
 ## 3. Consultas SQL Gerenciais (`03_consultas.sql`)
 
-A elaboração das consultas SQL tem como propósito responder às perguntas estratégicas da Coordenação de Eventos do IATM/IFTM, além de demonstrar o domínio sobre os construtos da linguagem SQL. As 12 consultas a seguir estão organizadas rigorosamente de acordo com os 5 grupos de requisitos definidos na especificação da Semana 4.
+A elaboração das consultas SQL tem como propósito responder às perguntas estratégicas da Coordenação de Eventos do IATM/IFTM, além de demonstrar o domínio sobre os construtos da linguagem SQL. As 12 consultas a seguir estão organizadas de acordo com os 5 grupos de requisitos definidos na especificação da Semana 4.
 
 ### Resumo da Distribuição das Consultas
 

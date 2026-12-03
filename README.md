@@ -1,38 +1,30 @@
-# SGEA Banco de Dados de Eventos Acadêmicos
+# SGEA — Sistema de Gerenciamento de Eventos Acadêmicos
 
-Projeto da disciplina de Banco de Dados (Instituto Federal do Triângulo Mineiro IFTM, Campus Uberlândia Centro).
-**Cenário 4:** sistema de eventos acadêmicos: eventos, atividades, palestrantes, inscrições e presença.
+Projeto Integrador da disciplina de **Banco de Dados** desenvolvido pelo grupo do **IFTM — Campus Uberlândia Centro**, referente ao **Cenário 4 — Sistema de eventos acadêmicos**.
 
-## Integrantes
-
-- Luanna Naves de Oliveira
-- Marcelo Cabral Rodrigues
-- Marianna Peres Castro
+## Integrantes do Grupo
 - Layse Teixeira
+- Luanna Naves de Oliveira
+- Marcelo Cabral Rodrigues[cite: 1, 2, 3]
+- Marianna Peres Castro[cite: 1, 2, 3]
 
-## O problema
+## Finalidade do Projeto
+O SGEA centraliza o gerenciamento de eventos acadêmicos (congressos, seminários, workshops e semanas acadêmicas) promovidos pelo Instituto Acadêmico Triângulo Mineiro (IATM), eliminando controles manuais em planilhas dispersas[cite: 1, 3]. O banco de dados relacional implementado no **PostgreSQL (Supabase)** controla eventos, atividades, palestrantes, participantes, inscrições e registros de presença, assegurando integridade referencial rigorosa por meio de chaves estrangeiras compostas e restrições de domínio[cite: 1, 2, 3].
 
-Uma instituição organiza congressos, seminários e palestras e precisa controlar, em um só lugar, quem se inscreveu em cada evento e quem esteve presente em cada atividade. O banco responde a perguntas como:
+## Estrutura do Repositório
 
-- Quantos participantes estão inscritos em cada evento?
-- Quais atividades possuem maior participação?
-- Quais participantes atingiram determinada frequência?
-
-## Modelo
-
-Sete tabelas: `evento`, `atividade`, `palestrante`, `atividade_palestrante`, `participante`, `inscricao` e `presenca`.
-Diagrama e dicionário de dados em [`docs/modelo-de-dados.md`](docs/modelo-de-dados.md).
-
-## Regras de negócio protegidas pelo banco
-
-| Regra | Como é garantida |
-| --- | --- |
-| Data de fim do evento não anterior à de início | `CHECK` em `evento` |
-| Atividade dentro do período do evento | gatilho em `atividade` |
-| Uma inscrição por participante em cada evento | `UNIQUE (participante_id, evento_id)` |
-| Inscrição com situação definida (Confirmada ou Cancelada) | `CHECK` em `inscricao` |
-| Presença só de inscrição Confirmada | gatilho em `presenca` |
-| Presença na atividade e inscrição do mesmo evento | chaves estrangeiras compostas por `evento_id` |
-| Uma presença por participante em cada atividade | `UNIQUE (atividade_id, inscricao_id)` |
-| CPF e e-mail únicos | `UNIQUE` em `participante` |
-
+```text
+projeto_banco_de_dados/
+├── README.md
+├── documentacao/
+│   ├── semana01_requisitos.md
+│   ├── semana02_modelagem_e_dicionario.md
+│   ├── semana03_implementacao_fisica.md
+│   └── semana04_operacao_e_consultas.md
+├── sql/
+│   ├── 01_criacao.sql
+│   ├── 02_populacao.sql
+│   ├── 03_consultas.sql
+│   └── 04_testes.sql
+└── evidencias/
+    └── capturas_de_tela/

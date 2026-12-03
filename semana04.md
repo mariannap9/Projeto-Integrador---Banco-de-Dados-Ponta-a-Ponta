@@ -551,30 +551,6 @@ INNER JOIN atividade a ON pr.atividade_id = a.id
 INNER JOIN evento e ON pr.evento_id = e.id;
 ```
 
----
-
-## 7. Estrutura de Arquivos para Entrega Final
-
-Conforme estabelecido nas orientações gerais do projeto integrador, a entrega final via Google Classroom será submetida em uma pasta compactada contendo a seguinte organização:
-
-```
-projeto_banco_de_dados/
-├── README.md
-├── documentacao/
-│   ├── requisitos.pdf
-│   ├── regras_de_negocio.pdf
-│   ├── der.pdf
-│   ├── modelo_relacional.pdf
-│   └── dicionario_de_dados.pdf
-├── sql/
-│   ├── 01_criacao.sql
-│   ├── 02_populacao.sql
-│   ├── 03_consultas.sql
-│   └── 04_testes.sql
-└── evidencias/
-    └── capturas_de_tela/
-```
-
 ### Ordem de Execução dos Scripts
 
 1. **`01_criacao.sql`**: Cria a estrutura de schemas, tabelas, chaves primárias/estrangeiras e restrições.
